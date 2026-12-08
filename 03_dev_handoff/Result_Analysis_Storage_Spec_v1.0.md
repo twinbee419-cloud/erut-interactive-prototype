@@ -43,6 +43,8 @@ dB 가감은 선형 연산이고 적용값이 `origin`에 남아 있으므로 **
 
 **예외 — 포화 구간은 비가역.** 100 %로 clip된 샘플은 잘린 정보가 없어 역산해도 복원되지 않는다. 사후 감도 조정은 **어둡게 → 밝게 방향만 신뢰 가능**하다(§5-3).
 
+**DGS의 `Transfer Corr.` · `Ampl Corr.`는 raw에 적용하지 않는다** — 장비로 보내지 않고 곡선 · ERS 평가 때만 쓴다(개발 확인 2026-12-08). 따라서 위 저장 · 복원식에 DGS 분기는 필요 없다.
+
 `Analog Gain`은 디지털화 이전의 수신단 증폭이며 **수신단 장비 설정 기록**이다. 표시 효과가 `Digital Gain`과 동일해 중복 컨트롤이 되므로 `[C-PRJ-06]`에서 **readonly**로 노출한다.
 
 ---
@@ -76,7 +78,8 @@ dB 가감은 선형 연산이고 적용값이 `origin`에 남아 있으므로 **
         "frequencyMHz": 5.0, "elementShape": "rectangle", "elementDiameterMm": null, "elementWidthMm": 9.6, "elementHeightMm": 9.6, "delayVelocityMps": 2500,   // 승계 3종 · 탐촉자 레벨 필드명 그대로 · 진동자 = 원형 직경 / 사각형 가로·세로
         "refType": "FBH", "refSizeMm": 3.0,
         "record": { "gate": "A", "soundPathMm": 100.0, "gainDb": 32.0 },          // 기준점 3종
-        "refAttenDbPerM": 0.0, "amplCorrectDb": 0.0, "testAttenDbPerM": 0.0, "transferCorrDb": 0.0
+        "refAttenDbPerM": 0.0, "amplCorrectDb": 0.0, "testAttenDbPerM": 0.0, "transferCorrDb": 0.0,
+        "refIsTestObjectBackwall": false                                           // 값 정의 · 이전 데이터 읽기 규칙 = Probe_Registration_Spec §4
       }
     }
   ]
@@ -293,3 +296,4 @@ dB 가감은 선형 연산이고 적용값이 `origin`에 남아 있으므로 **
 | 1.0 | 2026-11-26 | §6 캡처 레코드 `palette` 추가 — C-scan 컬러 팔레트 값 복사(256색 + 미검사·미검출 색) |
 | 1.0 | 2026-11-27 | Flow v2 1묶음 — §3-0 채널 공유 근거 출처 = `[C-SET-02]` 홀더 설정 `탐촉자 구성` 탭 자리별 배선 · 채널별 탐촉자 SN 회신 미확정 문장 삭제(장비는 탐촉자 SN을 모름) · §6 표기 정본 문서명 `[공통] 명칭·표기 규칙` |
 | 1.0 | 2026-12-08 | §6 캡처 레코드 `displayFilter` 추가 — 결과 분석 결함 표시 필터(기준 밖 흐림) 값 · 헤더 라벨 스냅샷 `recordLevelLabel` |
+| 1.0 | 2026-12-08 | §2-1 DGS `Transfer Corr.` · `Ampl Corr.` = raw 미적용(평가 때만) 명시 · §3 `dgs.refIsTestObjectBackwall` 추가 |
