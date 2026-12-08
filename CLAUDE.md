@@ -85,7 +85,7 @@ Claude Code 작업 지침. **ERUT** (Eroun Realtime Ultrasonic Testing) — 자�
 
 ## Codex 협업 (Orca Orchestration)
 - 절차·지시서 서식 정본 = `.claude/skills/erut-workflow/SKILL.md` · Orca 사용법 정본 = `orca skills get orchestration`(세션당 1회 · CLI 절대경로 = `/Applications/Orca.app/Contents/Resources/bin/orca`).
-- 흐름: 초안(`06_specs/draft/` · 변경 전/후 대조 + 영향 문서 목록) → Codex 검토 워커 → Claude 판정·수정안 → 사용자 승인 → Notion 반영·재확인 → 반영 후 재검토 1회 → 확정 MD → Manyfast 반영 워커 → (라운드 종료 시) 도움말 대기 등록 + 도움말 워커.
+- 흐름: 초안(`06_specs/draft/` · 변경 전/후 대조 + 영향 문서 목록) → Codex 검토 워커 → Claude 판정·수정안 → 사용자 승인 → Notion 반영·재확인 → 반영 후 재검토 1회 → 확정 MD(+ 검토이력 보관) → Manyfast 반영 워커 → (라운드 종료 시) 도움말 대기 등록 + 도움말 워커.
 - 검토 워커 = 같은 기획 건은 같은 워커에 `send`(새 워커 금지) · 지시서에 'Codex가 따로 확인할 지점'을 구체 질문으로 · Codex는 목록 밖 문서도 Notion 검색으로 대조.
 - 검토 횟수 제한 없음 · 같은 기획 건의 검토 왕복이 **5회 · 10회에 이르면** 사용자에게 따로 알림(매번 알리지 않음).
 - 자료조사: 내부 = 기존 서브에이전트(`ndt-domain-review` 선발사 · Explore) / 외부 도메인·규격 = Claude 쪽 수집 → Claude 판정 / 외부 구현·기술 = Codex 워커. 외부 도메인 인용의 원문 재확인 = Codex 검토 단계(자기 검증 금지).
@@ -105,6 +105,9 @@ Claude Code 작업 지침. **ERUT** (Eroun Realtime Ultrasonic Testing) — 자�
   - **기획 결정의 이력 · 근거("이미 정했나? 왜?")는 확정목록 → 확정 MD부터 확인.** 도메인 사실의 1순위는 여전히 `01_materials` · 현재 명세 정본은 Notion — 확정목록은 근거 순위를 바꾸지 않음.
   - 확정된 결정과 `01_materials`가 어긋나 보이면 혼자 판정하지 않고 양쪽 근거를 나란히 사용자 확인.
   - 확정 MD를 쓸 때 확정목록 갱신 필수(절차 = `erut-workflow` 스킬 6-1) · 결정 · 근거를 메모리에만 두지 않음(메모리 = 진행 상태 · 작업 방식 · 보류).
+- **검토이력** = `06_specs/검토이력/{확정 MD 이름}/` — 라운드 종료 시 **최종 반영안 + Codex 검토 원문(요청 · 보고 그대로)**을 git에 보관(초안 폴더 `06_specs/draft/`는 git 제외라 사라짐 · Orca 실행 기록도 세션이 끝나면 사라질 수 있음).
+  - 용도 = "그때 다른 안은 왜 버렸나 · Codex가 무엇을 지적했나" 추적 · **이력 보관본이며 정본 아님**(정본 = Notion · 결정 = 확정 MD) · `confirmed/` 밖에 두어 Manyfast 등 확정본 기준 작업과 섞지 않음 · 중간 초안은 보관하지 않음.
+  - `01_materials`(NDA) 원문이 들어간 부분은 보관 전에 빼거나 `파일명 §`만 남김(절차 = `erut-workflow` 스킬 6-1).
 
 ## 제품 분리 (윈도우 / 웹) + 검출 vs 판정
 - **윈도우** = 현장 단기 검사(수집·교정·신뢰성). **웹** = 상시 모니터링·시계열 트렌드·결함 등급/유형 판정.
