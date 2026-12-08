@@ -61,7 +61,8 @@
 
 ```
 ERUT/
-├── CLAUDE.md                Claude 작업 지침 (= 프로젝트 공통 규칙 정본)
+├── CLAUDE.md                Claude 작업 지침 (= 프로젝트 공통 규칙 정본 · `.claude/rules/*.md`와 함께)
+├── .claude/rules/           공통 규칙 분리분 — codex-협업 · 화면-흐름-결정 · 확정-기록 (git 추적 · 직접 열어 읽을 것)
 ├── AGENTS.md                ⭐ Codex 작업 지침 — 매 작업에 적용되는 규칙. 이 문서와 함께 읽을 것
 ├── 01_materials/            ⭐ NDT 도메인 자료 (git 제외 · NDA)
 ├── 02_design-system/        디자인 SSOT + 프로토타입 (git 추적 · Vercel 배포)
@@ -91,7 +92,7 @@ ERUT/
 | **디자인** | **Figma** + `02_design-system/` | 토큰·컴포넌트·레이아웃 |
 | **NDT 도메인 판단** | **`01_materials/*.md`·`*.pdf`** | `CLAUDE.md`의 NDT 요약보다 **우선** |
 | **백엔드·산출 로직 사양** | `03_dev_handoff/*.md` | PRF 자동계산·저장구조·알림·Store&Forward 등 |
-| **프로젝트 공통 규칙** | 루트 `CLAUDE.md` | 화면ID 체계·용어·연결 구조 |
+| **프로젝트 공통 규칙** | 루트 `CLAUDE.md` + `.claude/rules/*.md` | 화면ID 체계·용어·연결 구조(화면·흐름 결정·연결 구조 = `.claude/rules/화면-흐름-결정.md`) |
 | 프로토타입 JSX | ❌ 정본 아님 | 동결 상태 · 참고용 |
 | `04_planning-review/` | ❌ 정본 아님 | **리뷰 중간 산출물** · 확정분은 Notion에 반영돼 있음 |
 | `99_legacy/` | ❌ 정본 아님 | 폐기 · 지시 없으면 보지 말 것 |
@@ -298,7 +299,7 @@ SDK·장비 스펙·성능 측정에서 답이 나와야 하는 항목(기획 �
 
 ## 11. 첫 작업 추천 순서
 
-1. 루트 **`CLAUDE.md`** 정독 — 프로젝트 공통 규칙 전체가 여기 있습니다
+1. 루트 **`CLAUDE.md`** + **`.claude/rules/*.md`** 정독 — 프로젝트 공통 규칙 전체가 여기 있습니다(rules는 CLAUDE.md에서 분리한 부분 · Claude Code만 자동으로 읽으므로 직접 열 것)
 2. **`01_materials/초음파_기초_원리.md`** + **`상용 소프트웨어(FastView) 기능 정리본.md`** — 도메인 최소 지식
 3. **`03_dev_handoff/README.md`** → 사양 11종 훑기
 4. **Notion 화면설계서 DB** — `[C-PRJ-03] 종합 결과` · `[C-PRJ-05] 교정`(2문서) · `[C-SET-06] 검사 계획`부터. 이 3개가 가장 복잡하고 다른 화면이 전부 참조합니다

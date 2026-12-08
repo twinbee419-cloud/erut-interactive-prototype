@@ -6,7 +6,9 @@
 **/.DS_Store
 
 # ───── Claude Code 작업 폴더 (로컬 도구) ─────
-.claude/
+# rules(프로젝트 공통 규칙 · 루트 CLAUDE.md에서 분리)만 git 추적
+.claude/*
+!.claude/rules/
 
 # ───── 구 기획서·archive (99_legacy · 별도 지시 없으면 참고 안 함) ─────
 99_legacy/
