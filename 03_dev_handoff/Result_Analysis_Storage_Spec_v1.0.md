@@ -77,7 +77,7 @@ dB 가감은 선형 연산이고 적용값이 `origin`에 남아 있으므로 **
         "curveMm": 3.00, "offsetsDb": [ -6.0, 6.0 ],            // current에서 바뀔 수 있는 2개
         "frequencyMHz": 5.0, "elementShape": "rectangle", "elementDiameterMm": null, "elementWidthMm": 9.6, "elementHeightMm": 9.6, "delayVelocityMps": 2500,   // 승계 3종 · 탐촉자 레벨 필드명 그대로 · 진동자 = 원형 직경 / 사각형 가로·세로
         "refType": "FBH", "refSizeMm": 3.0,
-        "record": { "gate": "A", "soundPathMm": 100.0, "gainDb": 32.0 },          // 기준점 3종
+        "record": { "gate": "A", "soundPathMm": 100.0, "gainDb": 32.0, "recordedAt": "2026-12-10T13:31:00" },  // 기준점 3종 + 기록 일시(recordedAt · 없는 이전 데이터 = 일시 미표시)
         "refAttenDbPerM": 0.0, "amplCorrectDb": 0.0, "testAttenDbPerM": 0.0, "transferCorrDb": 0.0,
         "refIsTestObjectBackwall": false                                           // 값 정의 · 이전 데이터 읽기 규칙 = Probe_Registration_Spec §4
       }
@@ -297,3 +297,4 @@ dB 가감은 선형 연산이고 적용값이 `origin`에 남아 있으므로 **
 | 1.0 | 2026-11-27 | Flow v2 1묶음 — §3-0 채널 공유 근거 출처 = `[C-SET-02]` 홀더 설정 `탐촉자 구성` 탭 자리별 배선 · 채널별 탐촉자 SN 회신 미확정 문장 삭제(장비는 탐촉자 SN을 모름) · §6 표기 정본 문서명 `[공통] 명칭·표기 규칙` |
 | 1.0 | 2026-12-08 | §6 캡처 레코드 `displayFilter` 추가 — 결과 분석 결함 표시 필터(기준 밖 흐림) 값 · 헤더 라벨 스냅샷 `recordLevelLabel` |
 | 1.0 | 2026-12-08 | §2-1 DGS `Transfer Corr.` · `Ampl Corr.` = raw 미적용(평가 때만) 명시 · §3 `dgs.refIsTestObjectBackwall` 추가 |
+| 1.0 | 2026-12-10 | §3 DGS `record`에 `recordedAt`(기준점 기록 일시) 추가 — [C-PRJ-05] ④ `[기록]` 분리 |
