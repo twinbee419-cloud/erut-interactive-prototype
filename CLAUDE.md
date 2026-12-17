@@ -96,3 +96,14 @@ Claude Code 작업 지침. **ERUT** (Eroun Realtime Ultrasonic Testing) — 자�
 - **'데이터 수집 장비'**(구 'DAQ 장비'·'MC보드' · 2026-11-25 변경 — 현장 전문가 지적: 초음파 분야에서는 DAQ를 쓰지 않음) · **'데이터 수집 PC'**(구 'Bridge PC') · 'DAQ' 단독 표기 금지(UI 라벨·알림 유형명 포함) / 장비 ID(`DAQ-001`)·OEM 모델·코드·파일명(`DAQ_Auto_Info_Spec` 등)·필드명은 유지 · '브릿지 프로그램'(소프트웨어 이름)은 유지.
 - **'Client' → 'Sight'**(2026-10-29 확정 · 프로그램 명칭). **예외 = 화면ID `C-` 접두 · MQTT 프로토콜 필드명 `Client ID`**.
 - **화면 명칭 = '클라우드 연동'**(2026-11-27 · 데이터 수집 PC → Cloud · 통신 방식 MQTT는 화면에 쓰지 않음 · 기술 설명(브로커 · 토픽 · QoS) · 코드 · 필드명 `Client ID`는 유지) · **'모니터링 서버'** = Sight → Cloud(동기화 API · [C-SET-01] 모니터링 서버 설정).
+
+## Agent skills
+
+### Issue tracker
+ERUT 작업 이슈는 QC 프로젝트 `ERUT`에서 관리함. 접근·변경 권한은 기존 `QC 이슈 연동` 규칙을 따름. 상세 = `docs/agents/issue-tracker.md`.
+
+### Triage labels
+QC에는 mattpocock-skills의 5개 상태 레이블에 대응하는 레이블이 없음. `triage`의 자동 상태 변경은 사용하지 않음. 상세 = `docs/agents/triage-labels.md`.
+
+### Domain docs
+단일 ERUT 맥락을 사용하며 기존 SSOT가 우선함. 상세 = `docs/agents/domain.md`.
