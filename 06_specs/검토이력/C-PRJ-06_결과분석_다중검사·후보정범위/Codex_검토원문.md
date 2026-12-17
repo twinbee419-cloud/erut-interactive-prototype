@@ -98,3 +98,25 @@ msg_f5f9e7b6117b worker_done from structworker_b8fa3c0d-b57c-41a9-a140-4d68ba98f
   payload: taskId=task_72ad991c1839 dispatchId=ctx_5f19068724af outcome=succeeded
 To give this worker more work: orca orchestration send --to dispatch:ctx_5f19068724af --subject '...' --body '...'
 ```
+
+## 후속 — 그룹 모달 초안 검토 보고
+```
+msg_a44b6bd58241 worker_done from structworker_b8fa3c0d-b57c-41a9-a140-4d68ba98f535
+  그룹 모달 초안 검토: 확인 4건
+  초안 §1~5를 Notion 두 문서, 개발 인계 §3-3, Figma 4개 노드와 대조했습니다.
+  should-fix 1 — ① 다른 모재의 검사를 검사 선택 모달로 불러온 뒤 기존 '열려 있는 그룹'의 덮어쓰기 가능 여부가 비어 있음 ② 초안 §1 그룹 선택·덮어쓰기, Notion [C-PRJ-06] 결과 분석-검사 선택 · 좌측 패널 '검사 불러오기/검사 그룹', Result_Analysis_Storage_Spec_v1.0.md:181-195 ③ 기존 그룹의 materialId와 새 inspectionIds의 모재가 달라질 수 있음 ④ 질문: 모재가 바뀌면 열려 있는 그룹 연결을 해제할지; should-fix 2 — ① 검사 삭제로 inspectionIds가 0건인 그룹을 선택했을 때 [불러오기] 동작이 없음 ② 초안 §1 '그룹 선택'·§5-3, Notion '검사 불러오기'의 선택 0건 비활성, 개발 인계 §3-3 검사 삭제·빈 그룹 처리 ③ 초안은 미선택일 때만 비활성이라 빈 그룹 선택 시 현행 [열기] 규칙과 충돌 ④ 질문: 빈 그룹을 유지할지, 유지하면 선택·불러오기를 어떻게 처리할지; should-fix 3 — ① 공통 이름 규칙에 그룹 행만 추가하면 겹침 판정 대상이 여전히 탐촉자·홀더·장비 별칭으로 한정됨 ② 초안 §2, Notion [공통] 명칭·표기 규칙 '이름 규칙/겹침 처리' ③ 그룹명끼리만 비교할지 다른 이름 유형까지 비교할지 구현 기준이 불명확 ④ 질문: 그룹명 판정 집합과 기존 겹침 알고리즘 적용 범위를 명시할지; nit 4 — ① '빈 상태 = Figma 문구'와 실제 Figma 문구·표 머리글이 다름 ② 초안 §0-8·§1, Figma 14391:235209·14394:236882·14344:232263 ③ 미선택 시 '검사 계획을 선택해 주세요', 0건 위 목록에 '그룹을 선택해 주세요', 새 그룹 표 머리글에 '모재명/형태/소재'가 남아 있음 ④ 질문: 초안 문구를 확정하고 Figma 수정 목록에 넣을지.
+  그 밖에 초안의 삭제 확인, 부분 실패, 수정 일시 갱신·정렬과 기존 규칙 사이에서 새 발견은 없습니다.
+  payload: taskId=task_ca30bca3417f dispatchId=ctx_e9a9112b3846 outcome=succeeded
+To give this worker more work: orca orchestration send --to dispatch:ctx_e9a9112b3846 --subject '...' --body '...'
+```
+
+## 후속 — 그룹 모달 반영 후 재검토
+```
+msg_d390de30ef98 worker_done from structworker_b8fa3c0d-b57c-41a9-a140-4d68ba98f535
+  그룹 모달 반영 후 재검토: 그룹 연결·빈 덮어쓰기 2건
+  승인안 A~C와 Notion [C-PRJ-06] 결과 분석-검사 선택 · 좌측 패널·사이드바(후보정), [공통] 명칭·표기 규칙, 개발 인계 §3-3을 읽기 전용으로 대조했습니다.
+  should-fix 1 — ① 수정된 열려 있는 그룹을 둔 채 [새 그룹 추가]로 새 그룹을 저장하면 기존 그룹 연결이 바뀌지만 '그룹 변경 내용 저장' 팝업 대상에는 빠져 있음 ② Notion [C-PRJ-06] 결과 분석-검사 선택 · 좌측 패널 '검사 그룹' [새 그룹 추가]·'열려 있는 그룹이 풀릴 때', 승인안 A ③ 기존 그룹의 미저장 검사 구성 변경이 안내 없이 화면에서 사라질 수 있음 ④ 질문: 새 그룹 저장으로 열려 있는 그룹을 바꿀 때도 기존 그룹의 수정 여부를 확인할지; should-fix 2 — ① 파일이 없는 검사만 그룹에 남고 불러온 검사가 0건이면 [그룹 덮어쓰기]가 빈 inspectionIds를 저장할 수 있는지 정해져 있지 않음 ② Notion 같은 문서 '검사 그룹' [그룹 덮어쓰기]·'빈 그룹 자동 삭제', Result_Analysis_Storage_Spec_v1.0.md:195-199 ③ 현재 비활성 조건은 열려 있는 그룹 없음뿐이고 빈 그룹 자동 삭제는 검사 삭제 경로만 명시돼 있어 덮어쓰기로 0건 그룹이 생성될 수 있음 ④ 질문: 불러온 검사 0건일 때 덮어쓰기를 막을지, 허용한다면 그룹을 같은 단위로 자동 삭제할지.
+  그 밖에 그룹명 비교 집합, 수정 일시, 검사 삭제 원자성, 실패 문구 및 기존 미정 문구 제거는 승인안대로 반영됐고 새 발견은 없습니다.
+  payload: taskId=task_ed8d982d491f dispatchId=ctx_15f7574543f6 outcome=succeeded
+To give this worker more work: orca orchestration send --to dispatch:ctx_15f7574543f6 --subject '...' --body '...'
+```
