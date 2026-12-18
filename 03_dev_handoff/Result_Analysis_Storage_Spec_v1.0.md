@@ -255,7 +255,7 @@ dB 가감은 선형 연산이고 적용값이 `origin`에 남아 있으므로 **
     "ampRange": [0, 50],           // 결함 기준 하한·상한 · autoDetect=false면 null
     "areaRange": [20, 100],        // 결함 면적 하한·상한(%) · 상한 최댓값 = 화면 표기 `전체`(제한 없음) · % 분모 = 개발 확인 · autoDetect=false면 null
     "recordLevelFilter": true,     // 기록 기준 초과 필터 ON/OFF
-    "recordLevelLabel": "임계값 초과만" // 캡처 당시 결과 분석 헤더 라벨 그대로(검사 구성 기준 — 캡처 channels[]만으로는 복원 불가) · `임계값 초과만` / `DGS Curve 초과만` / `기록 기준 초과만` · recordLevelFilter=false면 null([C-PRJ-03] 종합 결과 캡처 포함)
+    "recordLevelLabel": "임계값 초과만" // 캡처 당시 결과 분석 헤더 라벨 그대로(검사 구성 기준 — 캡처 channels[]만으로는 복원 불가) · `임계값 초과만` / `DGS Curve 초과만` / `기록 기준 초과만` · recordLevelFilter=false면 null([C-PRJ-03] 실시간 검사 캡처 포함)
   },
   "channels": [                    // 캡처에 포함된 채널 전부 · 표시 순번 오름차순 · 1개도 유효
     {
@@ -305,7 +305,7 @@ dB 가감은 선형 연산이고 적용값이 `origin`에 남아 있으므로 **
 | 발행 팝업 표시 | 선택 목록 = 모재 · 데이터 수집 장비 · 홀더 · 연결 채널(캡처에 저장된 기록 당시 표시명) · Gain 미표시 — Gain은 채널 단위 동결 6종으로 보고서 본문에만 기재 · 정본 = `[C-RPT-02]` |
 | 기존 캡처 | 채널 1개로 만든 캡처 = `channels[]` 1개짜리 캡처로 그대로 유효 |
 | 표시 정보(팔레트) | `palette` — 캡처마다 1개 · 동결 7종과 별개(교정값 아님) · 이름만이 아니라 **이름 + 256색 + 상태 색 2개를 모두 값으로 복사**(내장 색이 나중에 바뀌어도 과거 캡처 재현 · 보고서·범례의 팔레트 이름도 캡처 시점 값) · 캡처 이미지·카드 썸네일·캡처 상세 모달(3D 포함)·보고서 컬러바 렌더 기준 · `palette` 없는 기존 캡처 = 개발 확인 |
-| 표시 정보(표시 필터) | `displayFilter` — 캡처마다 1개 · 동결 7종과 별개(교정값 아님) · 새 캡처는 항상 객체 저장(`[C-PRJ-06]` = 캡처 시점 값 · `[C-PRJ-03]` 종합 결과 = `autoDetect: false` · `recordLevelFilter: false` · `recordLevelLabel: null`) · `recordLevelLabel`은 `recordLevelFilter: true`일 때만 문자열 · 흐림 · 결함 영역 사각형은 캡처 이미지에 포함되어 저장(재렌더 아님) · 필드 없음 = 이 기능 이전 캡처(화면 표시 `-`) · `미적용` · `-` · `전체`는 화면 문자열(저장값 아님) · 표기 정본 = `[C-RPT-02]` 캡처 상세 식별 정보 3행 |
+| 표시 정보(표시 필터) | `displayFilter` — 캡처마다 1개 · 동결 7종과 별개(교정값 아님) · 새 캡처는 항상 객체 저장(`[C-PRJ-06]` = 캡처 시점 값 · `[C-PRJ-03]` 실시간 검사 = `autoDetect: false` · `recordLevelFilter: false` · `recordLevelLabel: null`) · `recordLevelLabel`은 `recordLevelFilter: true`일 때만 문자열 · 흐림 · 결함 영역 사각형은 캡처 이미지에 포함되어 저장(재렌더 아님) · 필드 없음 = 이 기능 이전 캡처(화면 표시 `-`) · `미적용` · `-` · `전체`는 화면 문자열(저장값 아님) · 표기 정본 = `[C-RPT-02]` 캡처 상세 식별 정보 3행 |
 
 ---
 

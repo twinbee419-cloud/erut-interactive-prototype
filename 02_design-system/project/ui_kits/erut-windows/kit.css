@@ -696,7 +696,7 @@
 .erut-tab--sm{ height: 28px; padding: 0 14px; font-size: 12px; }
 
 /* contained 변형 — 컨테이너에 담긴 세그먼트형 탭.
-   용도: 화면 전환 토글(종합 결과 화면 / DAQ 장비 목록) · pane 스캔 유형 칩(A/B/C/D).
+   용도: 화면 전환 토글(실시간 검사 화면 / DAQ 장비 목록) · pane 스캔 유형 칩(A/B/C/D).
    .erut-tabs와 달리 하단 보더가 없고, active가 brand-tint 칩으로 올라온다. */
 .erut-tabs--contained{
   border-bottom: 0;
