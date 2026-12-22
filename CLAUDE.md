@@ -3,7 +3,7 @@
 Claude Code 작업 지침. **ERUT** (Eroun Realtime Ultrasonic Testing) — 자석 부착 로봇 기반 초음파 검사 시스템. 윈도우 프로그램명 = **ERUT Sight**(구 ERUT Client). **제품 개발 진행 중 · 제품 코드는 이 저장소에 없음** — 이 저장소 = 기획(Notion 명세 · 개발 사양 · 검토 이력). **프로젝트는 고정형·스캔형 통합**(유형 구분 폐지) — ERUT Sight가 **고정형(A-scan) + 스캔형(C-scan) 모두** 다룸.
 
 > **규칙 분리** — 프로젝트 공통 규칙 정본 = 이 파일 + `.claude/rules/*.md`(git 추적). Claude Code는 rules를 자동으로 읽음 · **Codex·서브에이전트는 직접 열어 읽을 것**. 크기 = 파일당 최대 120줄 · 권장 100줄.
-> - `.claude/rules/codex-협업.md` — 웹 자료 조사 · 작업 실행 방식(병렬·배치) · Codex 협업(Orca)
+> - `.claude/rules/codex-협업.md` — 웹 자료 조사 · 작업 실행 방식(병렬·배치) · Codex 협업(Orca) · UX 라이팅(안내 문구) · CSS 수정사항 전달(erut-fe)
 > - `.claude/rules/화면-흐름-결정.md` — 화면 · 흐름에서 뒤집으면 안 되는 결정 · 시스템 연결 구조
 > - `.claude/rules/확정-기록.md` — 확정 MD 작성 · 검토이력 보관(`06_specs/` 작업 시에만 자동으로 읽힘)
 
