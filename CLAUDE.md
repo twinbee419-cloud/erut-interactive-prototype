@@ -5,6 +5,7 @@ Claude Code 작업 지침. **ERUT** (Eroun Realtime Ultrasonic Testing) — 자�
 > **규칙 분리** — 프로젝트 공통 규칙 정본 = 이 파일 + `.claude/rules/*.md`(git 추적). Claude Code는 rules를 자동으로 읽음 · **Codex·서브에이전트는 직접 열어 읽을 것**. 크기 = 파일당 최대 120줄 · 권장 100줄.
 > - `.claude/rules/codex-협업.md` — 웹 자료 조사 · 작업 실행 방식(병렬·배치) · Codex 협업(Orca) · UX 라이팅(안내 문구) · CSS 수정사항 전달(erut-fe)
 > - `.claude/rules/화면-흐름-결정.md` — 화면 · 흐름에서 뒤집으면 안 되는 결정 · 시스템 연결 구조
+> - `.claude/rules/화면설계서-작성.md` — **화면설계서 작성 구조(용어 · 1 화면설계 · 2 데이터 입출력 · 3 예외 케이스 · 4 참고) · 문장 규칙** — 모든 화면설계서(기존 + 신규) 적용(2026-12-22)
 > - `.claude/rules/확정-기록.md` — 확정 MD 작성 · 검토이력 보관(`06_specs/` 작업 시에만 자동으로 읽힘)
 
 ## 역할
